@@ -12,7 +12,7 @@ Este repositorio reúne los proyectos que desarrollé en el curso **AE-0163 Gest
 |---|---|---|---|
 | 1 | **¿Vender más es ganar más?** Rentabilidad por categoría y subcategoría, 2021–2024 | Power BI, Power Query, lenguaje M | `files/Caso_1.pbix`, `files/Caso_1_informe.pdf`, `files/Dataset1.xlsx`, `files/Dataset2.xlsx` |
 | 2 | **Más unidades, menos ingresos.** Ventas e inventario de Contoso con un modelo de constelación de hechos, 2007–2009 | SQL Server, Power BI, DAX | `files/Caso_2.pbix`, `files/Caso_2_informe.pdf` |
-| 3 | **¿Qué explica la ganancia?** Correlación, pruebas de hipótesis y pronóstico de ventas, 2019–2020 | Power BI, DAX, Python (pandas, seaborn, scikit-learn, scipy, statsmodels) | `files/Caso_3_informe.pdf` |
+| 3 | **¿Qué explica la ganancia?** Correlación, pruebas de hipótesis y pronóstico de ventas, 2019–2020 | Power BI, DAX, Python (pandas, seaborn, scikit-learn, scipy, statsmodels) | `files/Caso_3_informe.pdf`, `files/Caso_3.pbix` |
 
 ## Nota sobre el Proyecto 3 (visuales de Python)
 

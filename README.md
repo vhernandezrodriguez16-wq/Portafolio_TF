@@ -41,4 +41,4 @@ SQL Server · Power Query · Lenguaje M · DAX · Power BI · Python · Modelado
 
 ## Contacto
 
-- Correo: tucorreo@ejemplo.com
+- Correo: valeria.hernandezrodriguez@ucr.ac.cr

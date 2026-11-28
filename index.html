@@ -1,208 +1,903 @@
-<!DOCTYPE HTML>
-<!--
-	Prologue by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Prologue by HTML5 UP</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Valeria Hernández | Portafolio de datos</title>
+	<meta name="description" content="Portafolio de gestión y visualización de datos de Valeria Hernández Rodríguez, economista agrícola." />
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23426871'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>VH</text></svg>" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+	<style>
+		/* ===================== PALETA: cambia solo estos valores ===================== */
+		:root {
+			--verde:        #2f5d66;   /* verde oscuro */
+			--verde-medio:  #426871;   /* verde principal */
+			--verde-claro:  #e6f0f1;   /* fondos suaves */
+			--dorado:       #D2B04C;   /* acento */
+			--texto:        #1f2a2d;
+			--texto-suave:  #5f6b6e;
+			--fondo:        #f7f5f0;
+		}
 
-		<!-- Header -->
-			<div id="header">
+		/* ===================== BASE ===================== */
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		html { scroll-behavior: smooth; }
+		body { font-family: 'Inter', Arial, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.6; }
+		img { max-width: 100%; }
+		a { color: var(--verde-medio); }
+		.contenedor { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+		section { scroll-margin-top: 80px; }
+		.etiqueta-seccion { font-size: 0.8em; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--verde-medio); }
+		h2.titulo-seccion { font-size: 2.4em; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; margin: 0.25em 0 1.2em; }
+		.completar { background: #fff3c4; padding: 0 0.25em; border-radius: 3px; }
 
-				<div class="top">
+		.button { display: inline-block; padding: 0.85em 1.6em; border-radius: 10px; font-weight: 700; font-size: 0.95em;
+			text-decoration: none; background: var(--verde); color: #fff; border: 2px solid transparent; cursor: pointer;
+			transition: transform 0.2s ease, filter 0.2s ease; }
+		.button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+		.button.alt { background: var(--dorado); color: var(--texto); }
+		.button.blanco { background: #fff; color: var(--verde); }
 
-					<!-- Logo -->
-						<div id="logo">
-							<span class="image avatar48"><img src="images/avatar.jpg" alt="" /></span>
-							<h1 id="title">Jane Doe</h1>
-							<p>Hyperspace Engineer</p>
+		.chips { display: flex; flex-wrap: wrap; gap: 0.45em; }
+		.chips span { font-size: 0.78em; font-weight: 600; padding: 0.3em 0.9em; border-radius: 30px; background: var(--verde-claro); color: var(--verde); }
+
+		/* ===================== MENÚ ===================== */
+		header.menu { position: sticky; top: 0; z-index: 50; background: rgba(47, 93, 102, 0.96); backdrop-filter: blur(6px); }
+		header.menu .contenedor { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+		.logo { display: flex; align-items: center; gap: 0.7em; font-weight: 700; font-size: 1.1em; color: #fff; text-decoration: none; }
+		.logo b { width: 40px; height: 40px; border-radius: 10px; background: #fff; color: var(--verde); display: grid; place-items: center; font-size: 0.9em; }
+		header.menu nav { display: flex; gap: 2em; }
+		header.menu nav a { color: #d4e6e8; text-decoration: none; font-weight: 500; font-size: 0.95em; padding: 0.3em 0; border-bottom: 2px solid transparent; }
+		header.menu nav a:hover { color: #fff; border-bottom-color: var(--dorado); }
+
+		/* ===================== PORTADA (collage) ===================== */
+		.portada { background: linear-gradient(120deg, #2f5d66 0%, #426871 55%, #5a8288 100%); color: #fff; overflow: hidden; }
+		.portada .contenedor { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 30px; align-items: center; min-height: 680px; padding-top: 40px; padding-bottom: 60px; }
+		.pildora { display: inline-block; background: rgba(255,255,255,0.14); padding: 0.45em 1.1em; border-radius: 30px; font-size: 0.88em; font-weight: 600; }
+		.portada h1 { font-size: 4.2em; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; margin: 0.35em 0 0.4em; }
+		.portada p { font-size: 1.15em; color: #dbeaec; max-width: 540px; }
+		.portada .botones { display: flex; gap: 0.8em; flex-wrap: wrap; margin: 2em 0; }
+		.portada .chips span { background: rgba(255,255,255,0.13); color: #fff; }
+		.collage { position: relative; height: 560px; }
+		.collage a.captura { position: absolute; display: block; border-radius: 14px; border: 6px solid #fff; background-size: cover; background-position: top left;
+			box-shadow: 0 24px 50px rgba(0,0,0,0.35); transition: transform 0.3s ease, z-index 0s; }
+		.collage a.captura:hover { z-index: 5; transform: rotate(0deg) scale(1.04) !important; }
+		.collage .c1 { width: 78%; height: 300px; left: 4%;  top: 0;     transform: rotate(-4deg); background-image: url(images/caso1-dashboard.png); }
+		.collage .c2 { width: 78%; height: 290px; left: 22%; top: 170px; transform: rotate(3deg);  background-image: url(images/caso2-dashboard.png); }
+		.collage .c3 { width: 60%; height: 220px; left: 2%;  top: 330px; transform: rotate(-2deg); background-image: url(images/caso3-pronostico.png); }
+		.collage .numero { position: absolute; z-index: 6; background: var(--dorado); color: var(--texto); font-weight: 800; font-size: 0.8em; padding: 0.35em 0.75em; border-radius: 8px; }
+
+		/* ===================== PROYECTOS ===================== */
+		#proyectos { padding: 90px 0 40px; }
+		.tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+		.tarjeta { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(31,42,45,0.08); display: flex; flex-direction: column;
+			transition: transform 0.25s ease, box-shadow 0.25s ease; text-decoration: none; color: inherit; }
+		.tarjeta:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(31,42,45,0.14); }
+		.tarjeta .img { height: 210px; background-size: cover; background-position: top left; border-bottom: 1px solid #eee; }
+		.tarjeta .cuerpo { padding: 1.5em 1.6em 1.7em; display: flex; flex-direction: column; flex: 1; }
+		.tarjeta .num { font-size: 0.8em; font-weight: 700; color: var(--dorado); letter-spacing: 0.05em; }
+		.tarjeta h3 { font-size: 1.35em; line-height: 1.3; margin: 0.3em 0 0.5em; }
+		.tarjeta p { font-size: 0.95em; color: var(--texto-suave); }
+		.tarjeta .chips { margin: 1em 0 1.2em; }
+		.tarjeta .ver { margin-top: auto; font-weight: 700; color: var(--verde); }
+
+		/* ===================== SOBRE MÍ ===================== */
+		#sobre-mi { padding: 60px 0 40px; }
+		.sobre { background: #fff; border-radius: 20px; padding: 3em 3.2em; box-shadow: 0 10px 30px rgba(31,42,45,0.06); }
+		.sobre-arriba { display: grid; grid-template-columns: 280px 1fr; gap: 3em; align-items: center; }
+		.foto { width: 280px; height: 280px; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg, var(--verde-medio), #6aa0a6);
+			display: grid; place-items: center; color: #fff; font-size: 4.5em; font-weight: 800; }
+		.foto img { width: 100%; height: 100%; object-fit: cover; }
+		.sobre-arriba h2.titulo-seccion { margin-bottom: 0.5em; }
+		.sobre-arriba p { color: var(--texto-suave); font-size: 1.05em; margin-bottom: 0.8em; max-width: 720px; }
+		.sobre-arriba .botones { display: flex; gap: 0.7em; margin-top: 1.2em; flex-wrap: wrap; }
+		.sobre-abajo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3em; margin-top: 2.8em; padding-top: 2.4em; border-top: 1px solid #eee; }
+		.sobre-abajo h3 { font-size: 1.25em; margin-bottom: 1em; }
+		.cv-item { border-left: 3px solid var(--dorado); padding: 0.1em 0 0.1em 1.1em; margin-bottom: 1.6em; }
+		.cv-item h4 { font-size: 1.02em; }
+		.cv-item .cv-lugar { font-size: 0.85em; color: var(--texto-suave); margin: 0.1em 0 0.4em; }
+		.cv-item p { font-size: 0.92em; }
+		.cv-proyectos { margin: 0.5em 0 0 1.1em; }
+		.cv-proyectos li { font-size: 0.9em; margin-bottom: 0.7em; }
+		ul.competencias { list-style: none; }
+		ul.competencias li { padding: 0.75em 0; border-bottom: 1px solid #eee; font-size: 0.93em; }
+
+		/* ===================== HERRAMIENTAS ===================== */
+		#herramientas { padding: 60px 0 40px; }
+		.fichas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+		.ficha { background: #fff; border-radius: 14px; padding: 1.3em; box-shadow: 0 6px 18px rgba(31,42,45,0.05); }
+		.ficha .cabeza { display: flex; align-items: center; gap: 0.8em; margin-bottom: 0.7em; }
+		.ficha .icono { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 0.85em; color: #fff; flex: none; }
+		.ficha b { font-size: 1.02em; }
+		.ficha p { font-size: 0.86em; color: var(--texto-suave); line-height: 1.5; }
+		.ficha .donde { display: block; margin-top: 0.6em; font-size: 0.78em; font-weight: 600; color: var(--verde-medio); }
+		.flujo { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 2.5em; counter-reset: paso; }
+		.flujo div { background: var(--verde-claro); border-radius: 12px; padding: 1em; font-size: 0.88em; font-weight: 600; color: var(--verde); counter-increment: paso; }
+		.flujo div::before { content: counter(paso, decimal-leading-zero); display: block; font-size: 1.4em; font-weight: 800; color: var(--dorado); }
+
+		/* ===================== PIE ===================== */
+		footer { margin-top: 70px; background: var(--verde); color: #d4e6e8; padding: 3em 0; font-size: 0.92em; }
+		footer .contenedor { display: flex; justify-content: space-between; align-items: center; gap: 2em; flex-wrap: wrap; }
+		footer b { color: #fff; font-size: 1.2em; }
+		footer a { color: #fff; text-decoration: none; border-bottom: 0; margin-left: 1.2em; }
+		footer .credito { width: 100%; font-size: 0.8em; color: #a9c6ca; margin-top: 1em; }
+
+		/* ===================== VENTANAS DE LOS PROYECTOS ===================== */
+		.modal-caso { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(15,30,33,0.7); overflow-y: auto; padding: 2em 1em; }
+		.modal-caso:target { display: block; }
+		.modal-caso .ventana { background: #fff; max-width: 1000px; margin: 0 auto; border-radius: 16px; padding: 2.8em 3em 2em; position: relative; animation: aparecer 0.3s ease; }
+		@keyframes aparecer { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+		.modal-caso .cerrar { position: sticky; top: 0; float: right; margin: -1.4em -1.6em 0 0; width: 42px; height: 42px; border-radius: 50%; background: #fff;
+			box-shadow: 0 2px 10px rgba(0,0,0,0.18); display: grid; place-items: center; font-size: 1.6em; color: #555; text-decoration: none; z-index: 2; }
+		.modal-caso h2 { font-size: 2em; line-height: 1.2; margin-bottom: 0.2em; }
+		.modal-caso h2 + p { color: var(--texto-suave); }
+		.modal-caso h3 { font-size: 1.3em; margin: 2em 0 0.6em; padding-top: 1em; border-top: 1px solid #eee; }
+		.modal-caso p { margin-bottom: 0.9em; }
+		.modal-caso ul { margin: 0 0 1em 1.3em; }
+		.modal-caso li { margin-bottom: 0.4em; }
+		.modal-caso img { display: block; width: 100%; max-height: 540px; object-fit: contain; background: #fafafa; border: 1px solid #ddd; border-radius: 8px; margin: 0.5em 0 0.4em; }
+		.modal-caso .pie-img { font-size: 0.85em; color: #777; margin-bottom: 1.5em; }
+		.modal-caso .fase { display: inline-block; font-size: 0.6em; letter-spacing: 0.08em; text-transform: uppercase; background: var(--dorado); color: var(--texto);
+			font-weight: 800; padding: 0.25em 0.7em; border-radius: 6px; margin-right: 0.6em; vertical-align: middle; }
+		.modal-caso pre { background: #1f2a2d; color: #eef3f4; padding: 1.1em; border-radius: 8px; overflow-x: auto;
+			font-family: Consolas, 'Courier New', monospace; font-size: 0.78em; line-height: 1.6; }
+		.modal-caso details { margin: 0.5em 0 1.5em; }
+		.modal-caso summary { cursor: pointer; color: var(--verde-medio); font-weight: 700; margin-bottom: 0.6em; }
+		.modal-caso code { background: var(--verde-claro); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+		.tabla-wrap { overflow-x: auto; margin: 0.5em 0 1.6em; }
+		table.datos { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+		table.datos th, table.datos td { padding: 0.55em 0.8em; border: 1px solid #e0e0e0; text-align: left; vertical-align: top; }
+		table.datos th { background: var(--verde-medio); color: #fff; font-weight: 600; }
+		table.datos tbody tr:nth-child(even) { background: #fafafa; }
+
+		/* Galería de visualizaciones individuales */
+		.visuales { display: grid; gap: 1.6em; margin: 1em 0 2em; }
+		.visual-item { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.4em; align-items: start; background: #fafaf7; border: 1px solid #ecebe6; border-radius: 12px; padding: 1.2em; }
+		.visual-item img { margin: 0 !important; max-height: 360px; }
+		.visual-item h4 { font-size: 1.05em; margin-bottom: 0.5em; }
+		.visual-item .num-v { display: inline-block; background: var(--verde); color: #fff; font-size: 0.75em; font-weight: 800; border-radius: 6px; padding: 0.15em 0.55em; margin-right: 0.4em; }
+		.visual-item dl { font-size: 0.9em; }
+		.visual-item dt { font-weight: 700; color: var(--verde-medio); margin-top: 0.6em; }
+		.visual-item dd { margin: 0.15em 0 0; color: var(--texto); }
+		@media (max-width: 800px) { .visual-item { grid-template-columns: 1fr; } }
+
+		/* ===================== CELULAR Y TABLETA ===================== */
+		@media (max-width: 1000px) {
+			.portada .contenedor, .sobre-arriba, .sobre-abajo { grid-template-columns: 1fr; }
+			.portada h1 { font-size: 3em; }
+			.collage { height: 420px; }
+			.tarjetas { grid-template-columns: 1fr; }
+			.fichas { grid-template-columns: repeat(2, 1fr); }
+			.flujo { grid-template-columns: repeat(3, 1fr); }
+			header.menu nav { display: none; }
+		}
+		@media (max-width: 600px) {
+			.contenedor { padding: 0 18px; }
+			.portada h1 { font-size: 2.4em; }
+			.collage { height: 300px; }
+			.collage .c1, .collage .c2 { height: 170px; } .collage .c2 { top: 100px; } .collage .c3 { top: 190px; height: 120px; }
+			.fichas { grid-template-columns: 1fr; }
+			.flujo { grid-template-columns: repeat(2, 1fr); }
+			.sobre { padding: 2em 1.4em; }
+			.foto { width: 200px; height: 200px; }
+			.modal-caso .ventana { padding: 2.2em 1.3em 1.5em; }
+		}
+	</style>
+</head>
+<body>
+
+	<!-- ===================== MENÚ ===================== -->
+	<header class="menu">
+		<div class="contenedor">
+			<a href="#" class="logo"><b>VH</b>Valeria Hernández</a>
+			<nav>
+				<a href="#proyectos">Proyectos</a>
+				<a href="#sobre-mi">Sobre mí</a>
+				<a href="#herramientas">Herramientas</a>
+				<a href="#contacto">Contacto</a>
+			</nav>
+		</div>
+	</header>
+
+	<!-- ===================== PORTADA ===================== -->
+	<div class="portada">
+		<div class="contenedor">
+			<div>
+				<span class="pildora">Portafolio · Gestión y Visualización de Datos</span>
+				<!-- CAMBIA el titular y la frase por unos tuyos si quieres -->
+				<h1>Del dato crudo<br />a la decisión.</h1>
+				<p>Soy Valeria Hernández, economista agrícola. Estos son tres proyectos donde limpio, modelo y visualizo datos con Power BI, SQL y Python.</p>
+				<div class="botones">
+					<a href="#proyectos" class="button alt">Ver proyectos</a>
+					<a href="#sobre-mi" class="button blanco">Conóceme</a>
+				</div>
+				<div class="chips"><span>Power BI</span><span>SQL</span><span>Python</span><span>DAX</span></div>
+			</div>
+			<div class="collage">
+				<a href="#caso1" class="captura c1" title="Proyecto 1"></a>
+				<a href="#caso2" class="captura c2" title="Proyecto 2"></a>
+				<a href="#caso3" class="captura c3" title="Proyecto 3"></a>
+				<span class="numero" style="left:6%; top:-12px;">01 · Power BI</span>
+				<span class="numero" style="right:2%; top:158px;">02 · SQL</span>
+				<span class="numero" style="left:4%; top:520px;">03 · Python</span>
+			</div>
+		</div>
+	</div>
+
+	<!-- ===================== PROYECTOS ===================== -->
+	<section id="proyectos">
+		<div class="contenedor">
+			<div class="etiqueta-seccion">Portafolio</div>
+			<h2 class="titulo-seccion">Proyectos de datos</h2>
+			<div class="tarjetas">
+
+				<a href="#caso1" class="tarjeta">
+					<div class="img" style="background-image:url(images/caso1-dashboard.png)"></div>
+					<div class="cuerpo">
+						<span class="num">PROYECTO 01</span>
+						<h3>¿Vender más es ganar más?</h3>
+						<p>Uní y depuré cuatro años de ventas para mostrar que las líneas que más venden no siempre son las que más ganan.</p>
+						<div class="chips"><span>Power BI</span><span>Power Query</span><span>Lenguaje M</span></div>
+						<span class="ver">Ver proyecto →</span>
+					</div>
+				</a>
+
+				<a href="#caso2" class="tarjeta">
+					<div class="img" style="background-image:url(images/caso2-dashboard.png)"></div>
+					<div class="cuerpo">
+						<span class="num">PROYECTO 02</span>
+						<h3>Más unidades, menos ingresos</h3>
+						<p>Exploré una base de datos con SQL y diseñé un modelo de constelación de hechos para analizar juntos las ventas y el inventario.</p>
+						<div class="chips"><span>SQL Server</span><span>Power BI</span><span>DAX</span><span>Modelado</span></div>
+						<span class="ver">Ver proyecto →</span>
+					</div>
+				</a>
+
+				<a href="#caso3" class="tarjeta">
+					<div class="img" style="background-image:url(images/caso3-pronostico.png)"></div>
+					<div class="cuerpo">
+						<span class="num">PROYECTO 03</span>
+						<h3>¿Qué explica la ganancia?</h3>
+						<p>Combiné Power BI con Python para aplicar pruebas estadísticas, un modelo de importancia de variables y un pronóstico de ventas.</p>
+						<div class="chips"><span>Python</span><span>Power BI</span><span>DAX</span><span>Estadística</span></div>
+						<span class="ver">Ver proyecto →</span>
+					</div>
+				</a>
+
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== SOBRE MÍ ===================== -->
+	<section id="sobre-mi">
+		<div class="contenedor">
+			<div class="sobre">
+				<div class="sobre-arriba">
+					<!-- FOTO: guarda tu foto como images/foto.jpg y cambia "VH" por:
+					     <img src="images/foto.jpg" alt="Foto de Valeria Hernández" /> -->
+					<div class="foto">VH</div>
+					<div>
+						<div class="etiqueta-seccion">Sobre mí</div>
+						<h2 class="titulo-seccion">Economía agrícola y datos</h2>
+						<p>Soy <strong>economista agrícola</strong> y actualmente curso la <strong>Licenciatura en Bioeconomía</strong>. Mi experiencia combina la investigación aplicada en el sector agrícola con el análisis de datos: he trabajado con información estadística, costos de producción y sistemas de información geográfica para convertir datos en informes técnicos y resultados útiles para la toma de decisiones.</p>
+						<p>Este portafolio reúne los proyectos que desarrollé en el curso <em>Gestión y Visualización de Datos</em> (Universidad de Costa Rica, II Ciclo 2026).</p>
+						<div class="chips"><span>Economía agrícola</span><span>Bioeconomía</span><span>Análisis de datos</span><span>Sistemas de información geográfica</span></div>
+						<div class="botones">
+														<a href="https://github.com/vhernandezrodriguez16-wq" target="_blank" class="button">GitHub</a>
 						</div>
+					</div>
+				</div>
 
-					<!-- Nav -->
-						<nav id="nav">
-							<ul>
-								<li><a href="#top" id="top-link"><span class="icon solid fa-home">Intro</span></a></li>
-								<li><a href="#portfolio" id="portfolio-link"><span class="icon solid fa-th">Portfolio</span></a></li>
-								<li><a href="#about" id="about-link"><span class="icon solid fa-user">About Me</span></a></li>
-								<li><a href="#contact" id="contact-link"><span class="icon solid fa-envelope">Contact</span></a></li>
+				<div class="sobre-abajo">
+					<div>
+						<h3>Experiencia</h3>
+
+						<div class="cv-item">
+							<h4>Asistente de Investigación</h4>
+							<p class="cv-lugar">CIEDA, Universidad de Costa Rica</p>
+							<ul class="cv-proyectos">
+								<li><strong>C6504 · Ciudades verdes: un enfoque bioeconómico para el manejo integral de residuos (2026).</strong> Coordinación de talleres participativos con gobiernos locales y con empresas públicas y privadas del sector de gestión ambiental.</li>
+								<li><strong>C5233 · Motores de cambio: un enfoque multidimensional para entender los sistemas de producción y consumo sostenibles (2026).</strong> Procesamiento y análisis de datos, y elaboración de reportes de resultados.</li>
+								<li><strong>C5232 · Continuidad y cambio: evolución de las políticas públicas del sector agroalimentario en Costa Rica (2026).</strong> Diseño y construcción de bases de datos, y enlace con personas productoras para la recolección de información.</li>
+								<li><strong>C6049 · Perfil del sistema de producción de ganadería de carne y doble propósito y su relación con la gestión del crédito (2026).</strong> Aplicación de entrevistas a personas productoras y agentes crediticios, análisis de la información y redacción de informes técnicos.</li>
+								<li><strong>C3300 · Análisis comparativo de la actividad de palma aceitera en la región central sur (2024–2025).</strong> Evaluación de la actividad entre 2015 y 2025 desde las dimensiones social, ambiental y de costos de producción: análisis estadístico, elaboración de informes técnicos y georreferenciación de fincas con QGIS y BaseCamp.</li>
 							</ul>
-						</nav>
+						</div>
 
-				</div>
+						<div class="cv-item">
+							<h4>Asistente del Comité de Acreditación</h4>
+							<p class="cv-lugar">Escuela de Economía Agrícola y Agronegocios, Universidad de Costa Rica · 2024</p>
+							<p>Análisis de datos y sistematización de resultados en informes para el proceso de acreditación de la carrera.</p>
+						</div>
 
-				<div class="bottom">
+						<div class="cv-item">
+							<h4>Asistente del Comité Organizador · V Congreso de Economía Agrícola y Agronegocios</h4>
+							<p class="cv-lugar">Escuela de Economía Agrícola y Agronegocios, Universidad de Costa Rica · 2024</p>
+							<p>Elaboración de informes, coordinación con las instituciones participantes y gestión de la comunicación institucional del congreso.</p>
+						</div>
 
-					<!-- Social Icons -->
-						<ul class="icons">
-							<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-							<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-							<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-							<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-							<li><a href="#" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+						<div class="cv-item">
+							<h4>Representación estudiantil</h4>
+							<p class="cv-lugar">Asociación de Estudiantes de Economía Agrícola y Agronegocios · Consejo Estudiantil de Ciencias Agroalimentarias, Universidad de Costa Rica · 2023–presente</p>
+							<p>Planificación y ejecución de actividades académicas y sociales para la comunidad estudiantil, y representación estudiantil ante las autoridades de la Escuela y de la Universidad.</p>
+						</div>
+					</div>
+					<div>
+						<h3>Competencias</h3>
+						<ul class="competencias">
+							<li><strong>Análisis de datos:</strong> InfoStat, Gretl, SQL, Python, Power BI, Power Query</li>
+							<li><strong>Sistemas de información geográfica:</strong> QGIS, BaseCamp</li>
+							<li><strong>Comunicación de resultados:</strong> informes técnicos, dashboards, storytelling con datos</li>
+							<li><strong>Habilidades blandas:</strong> comunicación asertiva, liderazgo, trabajo en equipo, organización y trabajo bajo presión</li>
 						</ul>
-
+					</div>
 				</div>
+			</div>
+		</div>
+	</section>
 
+	<!-- ===================== HERRAMIENTAS ===================== -->
+	<section id="herramientas">
+		<div class="contenedor">
+			<div class="etiqueta-seccion">Herramientas</div>
+			<h2 class="titulo-seccion">Con qué trabajo</h2>
+			<div class="fichas">
+				<div class="ficha"><div class="cabeza"><div class="icono" style="background:#2f5d66">SQL</div><b>SQL Server</b></div>
+					<p>Exploración de bases de datos: llaves foráneas, tamaño y período de las tablas, y validación de datos.</p><span class="donde">Proyecto 2</span></div>
+				<div class="ficha"><div class="cabeza"><div class="icono" style="background:#6b8f71">PQ</div><b>Power Query</b></div>
+					<p>Combinación de fuentes, perfilamiento y limpieza: tipos, errores, duplicados y fechas mal capturadas.</p><span class="donde">Proyectos 1 y 3</span></div>
+				<div class="ficha"><div class="cabeza"><div class="icono" style="background:#5d7f86">M</div><b>Lenguaje M</b></div>
+					<p>Documentación de cada paso de la transformación y corrección de datos con reglas condicionales.</p><span class="donde">Proyectos 1 y 3</span></div>
+				<div class="ficha"><div class="cabeza"><div class="icono" style="background:#8a6d3b">★</div><b>Modelado dimensional</b></div>
+					<p>Tabla de hechos, modelo de constelación con dimensiones conformadas y esquema estrella con calendario.</p><span class="donde">Proyectos 1, 2 y 3</span></div>
+				<div class="ficha"><div class="cabeza"><div class="icono" style="background:#a07b2c">DAX</div><b>DAX</b></div>
+					<p>Medidas semiaditivas, tabla calendario, inteligencia de tiempo y crecimiento interanual.</p><span class="donde">Proyectos 2 y 3</span></div>
+				<div class="ficha"><div class="cabeza"><div class="icono" style="background:#c9a227">BI</div><b>Power BI</b></div>
+					<p>Dashboards con KPI, segmentadores, gráficos de líneas, barras, dispersión y pronóstico nativo.</p><span class="donde">Proyectos 1, 2 y 3</span></div>
+				<div class="ficha"><div class="cabeza"><div class="icono" style="background:#3b6ea5">Py</div><b>Python</b></div>
+					<p>Visuales en Power BI con pandas y seaborn; Random Forest, pruebas de hipótesis y pronóstico.</p><span class="donde">Proyecto 3</span></div>
+				<div class="ficha"><div class="cabeza"><div class="icono" style="background:#7a6a8f">σ</div><b>Estadística aplicada</b></div>
+					<p>Pearson y Spearman, Kruskal-Wallis, chi-cuadrado, validación cruzada y MAPE.</p><span class="donde">Proyecto 3</span></div>
 			</div>
 
-		<!-- Main -->
-			<div id="main">
+			<div class="flujo">
+				<div>Defino el problema y las preguntas</div>
+				<div>Obtengo los datos</div>
+				<div>Los limpio y transformo</div>
+				<div>Los modelo</div>
+				<div>Los visualizo</div>
+				<div>Documento el proceso</div>
+			</div>
+		</div>
+	</section>
 
-				<!-- Intro -->
-					<section id="top" class="one dark cover">
-						<div class="container">
+	<!-- ===================== PIE / CONTACTO ===================== -->
+	<footer id="contacto">
+		<div class="contenedor">
+			<div><b>Valeria Hernández Rodríguez</b><br />Economía agrícola · Análisis y visualización de datos</div>
+			<div>
+				<!-- Cambia tucorreo@ejemplo.com por tu correo (aparece dos veces) -->
+				<a href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a>
+				<a href="https://github.com/vhernandezrodriguez16-wq" target="_blank">GitHub</a>
+			</div>
+			<div class="credito">Curso AE-0163 Gestión y Visualización de Datos · Universidad de Costa Rica · II Ciclo 2026</div>
+		</div>
+	</footer>
 
-							<header>
-								<h2 class="alt">Hi! I'm <strong>Prologue</strong>, a <a href="http://html5up.net/license">free</a> responsive<br />
-								site template designed by <a href="http://html5up.net">HTML5 UP</a>.</h2>
-								<p>Ligula scelerisque justo sem accumsan diam quis<br />
-								vitae natoque dictum sollicitudin elementum.</p>
-							</header>
+	<!-- ===================== VENTANAS DE LOS PROYECTOS ===================== -->
+<div id="caso1" class="modal-caso">
+										<div class="ventana">
+											<a href="#_" class="cerrar" title="Cerrar">&times;</a>
 
-							<footer>
-								<a href="#portfolio" class="button scrolly">Magna Aliquam</a>
-							</footer>
+											<h2>¿Vender más es ganar más?</h2>
+											<p>Análisis de ventas y rentabilidad 2021–2024 · Power BI · Power Query</p>
 
-						</div>
-					</section>
+											<h3><span class="fase">Fase 1</span>Problema, contexto y preguntas</h3>
+											<p>Una empresa de venta al detalle de muebles, artículos de oficina y tecnología registra sus ventas por línea de pedido. Un producto o categoría con mucho volumen de ventas no necesariamente es el que más valor le genera a la empresa. Si se mira solo cuánto se vende, se pueden destinar inventario, esfuerzo comercial y descuentos a líneas que en realidad dejan poca ganancia o incluso pérdidas.</p>
+											<p><strong>Pregunta principal:</strong> ¿qué categorías y subcategorías generan más ventas y cuáles generan más ganancias?</p>
+											<ul>
+												<li>¿Coinciden las líneas que más venden con las que más ganan?</li>
+												<li>¿Hay subcategorías que vendan mucho y pierdan dinero?</li>
+											</ul>
 
-				<!-- Portfolio -->
-					<section id="portfolio" class="two">
-						<div class="container">
+											<h3><span class="fase">Fase 2</span>Obtención de datos</h3>
+											<p>Recibí los datos divididos en dos archivos Excel con la misma estructura de 21 columnas. Comprobé que no compartían ningún <em>Order ID</em> ni <em>Row ID</em>, por lo que eran partes de una misma serie de tiempo y se podían unir sin duplicar pedidos.</p>
+											<div class="tabla-wrap">
+												<table class="datos">
+													<thead><tr><th>Archivo</th><th>Período</th><th>Filas</th></tr></thead>
+													<tbody>
+														<tr><td>Dataset1.xlsx</td><td>2022 a 2024</td><td>8,001</td></tr>
+														<tr><td>Dataset2.xlsx</td><td>2021</td><td>2,083</td></tr>
+														<tr><td><strong>Total</strong></td><td>2021 a 2024</td><td><strong>10,084</strong></td></tr>
+													</tbody>
+												</table>
+											</div>
+											<p>Primero intenté combinarlos con el conector de <strong>Carpeta</strong> de Power BI, pero dio errores de formato. Por eso cargué cada archivo como una consulta aparte y los uní con <strong>Anexar consultas</strong>.</p>
 
-							<header>
-								<h2>Portfolio</h2>
-							</header>
+											<h3><span class="fase">Fase 3</span>Limpieza y transformación (ETL)</h3>
+											<p>Con las herramientas de perfilamiento de Power Query revisé la calidad de cada columna y apliqué estas transformaciones:</p>
+											<img src="images/caso1-powerquery.png" alt="Editor de Power Query con la consulta Anexar1 y sus pasos aplicados" />
+											<p class="pie-img">Consulta combinada Anexar1 con los pasos aplicados y la calidad de columnas.</p>
+											<div class="tabla-wrap">
+												<table class="datos">
+													<thead><tr><th>Problema</th><th>Qué hice</th><th>Por qué</th></tr></thead>
+													<tbody>
+														<tr><td>Sales, Quantity y Profit con un tipo de dato inconsistente</td><td>Convertirlas a número; Discount a porcentaje</td><td>Para poder sumarlas y calcular; el descuento es una proporción de 0 a 1</td></tr>
+														<tr><td>Celdas con "-" en vez de un valor</td><td>Eliminar esas filas</td><td>Reemplazarlas por 0 habría simulado ventas sin ganancia que nunca ocurrieron</td></tr>
+														<tr><td>90 filas completamente duplicadas</td><td>Quitar duplicados</td><td>Habrían inflado las ventas y la ganancia de esos pedidos</td></tr>
+														<tr><td>Country con un único valor (United States)</td><td>Eliminar la columna</td><td>No aporta variabilidad al análisis</td></tr>
+														<tr><td>Row ID, un identificador técnico</td><td>Eliminar la columna</td><td>No tiene significado de negocio</td></tr>
+														<tr><td>Postal Code leído como número</td><td>Convertirlo a texto</td><td>Es un código, no una cantidad que se sume</td></tr>
+													</tbody>
+												</table>
+											</div>
+											<p>Quité Row ID <strong>antes</strong> de eliminar duplicados. Si no lo hubiera hecho, dos filas repetidas con distinto Row ID no se habrían reconocido como duplicadas.</p>
+											<p><strong>Resultado:</strong> 9,986 registros con valores completos y 19 columnas.</p>
 
-							<p>Vitae natoque dictum etiam semper magnis enim feugiat convallis convallis
-							egestas rhoncus ridiculus in quis risus amet curabitur tempor orci penatibus.
-							Tellus erat mauris ipsum fermentum etiam vivamus eget. Nunc nibh morbi quis
-							fusce hendrerit lacus ridiculus.</p>
+											<h3><span class="fase">Fase 4</span>Modelado de datos</h3>
+											<p>El modelo está formado por una tabla de hechos, <strong>Anexar1</strong>, con una fila por cada producto dentro de un pedido. Esa es la granularidad del análisis.</p>
+											<div class="tabla-wrap">
+												<table class="datos">
+													<thead><tr><th>Grupo</th><th>Columnas</th><th>Valores distintos</th></tr></thead>
+													<tbody>
+														<tr><td>Pedido</td><td>Order ID, Order Date, Ship Date, Ship Mode</td><td>5,009 pedidos · 4 modos de envío</td></tr>
+														<tr><td>Cliente</td><td>Customer ID, Customer Name, Segment</td><td>793 clientes · 3 segmentos</td></tr>
+														<tr><td>Ubicación</td><td>City, State, Postal Code, Region</td><td>531 ciudades · 49 estados · 4 regiones</td></tr>
+														<tr><td>Producto</td><td>Product ID, Product Name, Category, Sub-Category</td><td>1,862 productos · 3 categorías · 17 subcategorías</td></tr>
+														<tr><td>Medidas</td><td>Sales, Quantity, Discount, Profit</td><td>Valores numéricos que se agregan</td></tr>
+													</tbody>
+												</table>
+											</div>
+											<p>El dashboard agrega estas medidas (suma de Sales, Profit y Quantity) y las filtra por Category y Sub-Category. El margen se obtiene como ganancia dividida entre ventas.</p>
 
-							<div class="row">
-								<div class="col-4 col-12-mobile">
-									<article class="item">
-										<a href="#" class="image fit"><img src="images/pic02.jpg" alt="" /></a>
-										<header>
-											<h3>Ipsum Feugiat</h3>
-										</header>
-									</article>
-									<article class="item">
-										<a href="#" class="image fit"><img src="images/pic03.jpg" alt="" /></a>
-										<header>
-											<h3>Rhoncus Semper</h3>
-										</header>
-									</article>
-								</div>
-								<div class="col-4 col-12-mobile">
-									<article class="item">
-										<a href="#" class="image fit"><img src="images/pic04.jpg" alt="" /></a>
-										<header>
-											<h3>Magna Nullam</h3>
-										</header>
-									</article>
-									<article class="item">
-										<a href="#" class="image fit"><img src="images/pic05.jpg" alt="" /></a>
-										<header>
-											<h3>Natoque Vitae</h3>
-										</header>
-									</article>
-								</div>
-								<div class="col-4 col-12-mobile">
-									<article class="item">
-										<a href="#" class="image fit"><img src="images/pic06.jpg" alt="" /></a>
-										<header>
-											<h3>Dolor Penatibus</h3>
-										</header>
-									</article>
-									<article class="item">
-										<a href="#" class="image fit"><img src="images/pic07.jpg" alt="" /></a>
-										<header>
-											<h3>Orci Convallis</h3>
-										</header>
-									</article>
-								</div>
-							</div>
+											<h3><span class="fase">Fase 5</span>Visualización</h3>
+											<img src="images/caso1-dashboard.png" alt="Dashboard de Power BI con cuatro cuadrantes" />
+											<p class="pie-img">Dashboard de una página con filtros por categoría y subcategoría.</p>
+											<p>Diseñé el tablero en cuatro cuadros que se leen como una historia. Cada título dice el hallazgo, en lugar de solo describir el gráfico:</p>
+											<ul>
+												<li><strong>"Las tres categorías venden parecido; ganan muy distinto":</strong> columnas de ventas y ganancia por categoría.</li>
+												<li><strong>"Dónde gana realmente la empresa":</strong> KPI, filtros y un resumen de los hallazgos.</li>
+												<li><strong>"Copiers lidera en ganancia; Tables y Bookcases pierden dinero":</strong> las 17 subcategorías ordenadas por ganancia, con color para las pérdidas.</li>
+												<li><strong>"Copiers gana más que Phones vendiendo la mitad":</strong> dispersión de ventas contra ganancia.</li>
+											</ul>
+											<p><strong>Lo que encontré:</strong></p>
+											<ul>
+												<li>Las tres categorías venden parecido, pero <strong>Furniture</strong> tiene un margen de solo 2.5 %, frente a cerca del 17 % de Technology y Office Supplies.</li>
+												<li><strong>Copiers</strong> genera la mayor ganancia ($55,618) y supera a Phones, la subcategoría que más vende, con menos de la mitad de sus ventas.</li>
+												<li><strong>Tables</strong> vende mucho ($206,966) pero pierde dinero (-$17,725). Bookcases y Supplies también tienen pérdidas.</li>
+											</ul>
+											<p><strong>Recomendaciones:</strong> revisar los costos y precios de Tables y del resto de Furniture, usar Copiers como referencia de eficiencia y evaluar el desempeño por ganancia y margen, no solo por volumen.</p>
 
-						</div>
-					</section>
+											<h3><span class="fase">Fase 6</span>Documentación</h3>
+											<details>
+												<summary>Ver el código de Power Query (lenguaje M)</summary>
+<pre>let
+    Origen = Table.Combine({Dataset1, Dataset}),
+    #"Tipo cambiado con configuración regional" = Table.TransformColumnTypes(Origen, {{"Profit", type number}}, "en-US"),
+    #"Tipo cambiado con configuración regional1" = Table.TransformColumnTypes(#"Tipo cambiado con configuración regional", {{"Discount", Percentage.Type}}, "en-US"),
+    #"Tipo cambiado con configuración regional2" = Table.TransformColumnTypes(#"Tipo cambiado con configuración regional1", {{"Quantity", type number}}, "en-US"),
+    #"Tipo cambiado con configuración regional3" = Table.TransformColumnTypes(#"Tipo cambiado con configuración regional2", {{"Sales", type number}}, "en-US"),
+    #"Errores quitados" = Table.RemoveRowsWithErrors(#"Tipo cambiado con configuración regional3"),
+    #"Columnas quitadas" = Table.RemoveColumns(#"Errores quitados",{"Row ID", "Country"}),
+    #"Duplicados quitados" = Table.Distinct(#"Columnas quitadas"),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Duplicados quitados",{{"Postal Code", type text}})
+in
+    #"Tipo cambiado"</pre>
+											</details>
+											<ul>
+												<li><a href="https://github.com/vhernandezrodriguez16-wq/Portafolio_TF">Repositorio en GitHub</a> con todos los archivos del proyecto</li>
+												<li><a href="files/Caso_1_informe.pdf" target="_blank">Informe completo (PDF)</a></li>
+												<li><a href="files/Caso_1.pbix" download>Caso_1.pbix</a>: archivo de Power BI con las consultas, el modelo y el dashboard</li>
+												<li><a href="files/Dataset1.xlsx" download>Dataset1.xlsx</a> y <a href="files/Dataset2.xlsx" download>Dataset2.xlsx</a>: datos originales sin procesar</li>
+											</ul>
 
-				<!-- About Me -->
-					<section id="about" class="three">
-						<div class="container">
+											<h3>Qué aprendí</h3>
+											<p><span class="completar">[Escríbelo tú, con tus palabras: qué fue lo más difícil, qué te sorprendió del resultado o qué harías distinto la próxima vez.]</span></p>
 
-							<header>
-								<h2>About Me</h2>
-							</header>
-
-							<a href="#" class="image featured"><img src="images/pic08.jpg" alt="" /></a>
-
-							<p>Tincidunt eu elit diam magnis pretium accumsan etiam id urna. Ridiculus
-							ultricies curae quis et rhoncus velit. Lobortis elementum aliquet nec vitae
-							laoreet eget cubilia quam non etiam odio tincidunt montes. Elementum sem
-							parturient nulla quam placerat viverra mauris non cum elit tempus ullamcorper
-							dolor. Libero rutrum ut lacinia donec curae mus vel quisque sociis nec
-							ornare iaculis.</p>
-
-						</div>
-					</section>
-
-				<!-- Contact -->
-					<section id="contact" class="four">
-						<div class="container">
-
-							<header>
-								<h2>Contact</h2>
-							</header>
-
-							<p>Elementum sem parturient nulla quam placerat viverra
-							mauris non cum elit tempus ullamcorper dolor. Libero rutrum ut lacinia
-							donec curae mus. Eleifend id porttitor ac ultricies lobortis sem nunc
-							orci ridiculus faucibus a consectetur. Porttitor curae mauris urna mi dolor.</p>
-
-							<form method="post" action="#">
-								<div class="row">
-									<div class="col-6 col-12-mobile"><input type="text" name="name" placeholder="Name" /></div>
-									<div class="col-6 col-12-mobile"><input type="text" name="email" placeholder="Email" /></div>
-									<div class="col-12">
-										<textarea name="message" placeholder="Message"></textarea>
+											<p><a href="#_" class="button">Cerrar</a></p>
+										</div>
 									</div>
-									<div class="col-12">
-										<input type="submit" value="Send Message" />
+
+<div id="caso2" class="modal-caso">
+										<div class="ventana">
+											<a href="#_" class="cerrar" title="Cerrar">&times;</a>
+
+											<h2>Más unidades, menos ingresos</h2>
+											<p>Ventas e inventario de Contoso 2007–2009 · SQL Server · Power BI · Modelo de constelación de hechos</p>
+
+											<h3><span class="fase">Fase 1</span>Problema, contexto y preguntas</h3>
+											<p>Contoso es una empresa de electrónica y artículos para el hogar. Su base de datos, ContosoRetailDW, registra por separado lo que vende y lo que tiene en existencias. Para entender el negocio había que analizar los dos procesos juntos, y eso exige un modelo que los conecte sin mezclar sus datos.</p>
+											<p><strong>Preguntas que guiaron el análisis:</strong></p>
+											<ul>
+												<li>¿Cómo evolucionaron las ventas entre 2007 y 2009?</li>
+												<li>¿Qué categorías venden más, en dinero y en unidades?</li>
+												<li>¿Cómo se reparten las ventas entre los tipos de tienda?</li>
+												<li>¿El inventario acompaña a las ventas? ¿Qué subcategorías tienen exceso de stock?</li>
+											</ul>
+
+											<h3><span class="fase">Fase 2</span>Obtención y exploración de datos</h3>
+											<p>Exploré la base en <strong>SQL Server Management Studio</strong> con seis consultas: las llaves foráneas de cada tabla de hechos, su tamaño, su período, la moneda y la distribución por tipo de tienda. Con eso armé una <strong>matriz bus</strong>, que muestra qué dimensiones comparte cada proceso:</p>
+											<div class="tabla-wrap">
+												<table class="datos">
+													<thead><tr><th>Tabla de hechos</th><th>Date</th><th>Currency</th><th>Product</th><th>Store</th><th>Promotion</th><th>Channel</th><th>Otras</th></tr></thead>
+													<tbody>
+														<tr><td><strong>FactSales</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+														<tr><td><strong>FactInventory</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td><td></td><td></td></tr>
+														<tr><td>FactOnlineSales</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td><td>Customer</td></tr>
+														<tr><td>FactSalesQuota</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td><td>✓</td><td>Scenario</td></tr>
+														<tr><td>FactStrategyPlan</td><td>✓</td><td>✓</td><td></td><td></td><td></td><td></td><td>Account, Entity, Scenario, ProductCategory</td></tr>
+														<tr><td>FactExchangeRate</td><td>✓</td><td>✓</td><td></td><td></td><td></td><td></td><td></td></tr>
+														<tr><td>FactITSLA</td><td>✓</td><td></td><td></td><td>✓</td><td></td><td></td><td>Machine, Outage</td></tr>
+														<tr><td>FactITMachine</td><td>✓</td><td></td><td></td><td></td><td></td><td></td><td>Machine</td></tr>
+													</tbody>
+												</table>
+											</div>
+											<p>Elegí <strong>FactSales</strong> y <strong>FactInventory</strong> porque representan dos procesos de la misma cadena de valor (lo que se vende y lo que se tiene en existencias) y comparten cuatro dimensiones: fecha, producto, tienda y moneda.</p>
+											<div class="tabla-wrap">
+												<table class="datos">
+													<thead><tr><th>Tabla</th><th>Registros</th><th>Grano</th></tr></thead>
+													<tbody>
+														<tr><td>FactSales</td><td>3 406 089</td><td>Diario, del 1 de enero de 2007 al 31 de diciembre de 2009</td></tr>
+														<tr><td>FactInventory</td><td>8 013 099</td><td>Semanal: solo 156 fechas, una fotografía del inventario por semana</td></tr>
+													</tbody>
+												</table>
+											</div>
+
+											<h3><span class="fase">Fase 3</span>Validación y transformación</h3>
+											<ul>
+												<li><strong>Moneda:</strong> comprobé que todas las transacciones están en dólares. Conservé DimCurrency por integridad del modelo, aunque no aporta variación al análisis.</li>
+												<li><strong>Tablas descartadas:</strong> FactOnlineSales duplica casi por completo el canal en línea de FactSales (difieren en 0,17 % de las unidades y 1,5 % del monto). Usarla junto con FactSales habría contado dos veces las mismas ventas. Las demás tablas registran metas, tipos de cambio u operación tecnológica, y no se relacionan con la venta de productos.</li>
+												<li><strong>Precios unitarios:</strong> desactivé su suma automática, porque un precio no se puede sumar.</li>
+												<li><strong>Existencias:</strong> son <em>semiaditivas</em>: se pueden sumar entre productos o tiendas, pero no a lo largo del tiempo. Por eso las calculé con una medida DAX que toma el saldo del último corte de cada período, en lugar de sumar las semanas.</li>
+												<li><strong>Relación incorrecta:</strong> la detección automática de Power BI relacionó por error una columna de antigüedad del inventario con la fecha. La eliminé y creé manualmente la relación correcta.</li>
+												<li><strong>Optimización del archivo:</strong> quité de las tablas de hechos los identificadores de fila (como SalesKey) y las columnas técnicas de carga (ETLLoadID, LoadDate, UpdateDate), que no se usan en el análisis y aumentaban el peso del modelo.</li>
+											</ul>
+
+											<h3><span class="fase">Fase 4</span>Modelado de datos</h3>
+											<img src="images/caso2-modelo.png" alt="Diagrama del modelo de constelación de hechos con FactSales, FactInventory y sus dimensiones" />
+											<p class="pie-img">Modelo de constelación de hechos: dos tablas de hechos que comparten dimensiones conformadas.</p>
+											<p>Diseñé un <strong>modelo de constelación de hechos</strong> (esquema galaxia): varias tablas de hechos que comparten dimensiones. A diferencia del modelo estrella o del copo de nieve, que modelan un solo proceso, la constelación integra procesos relacionados.</p>
+											<ul>
+												<li><strong>Dimensiones conformadas</strong> (compartidas): DimDate, DimProduct, DimStore y DimCurrency.</li>
+												<li><strong>Dimensiones propias de FactSales:</strong> DimChannel y DimPromotion.</li>
+												<li><strong>Rama de producto en copo de nieve:</strong> DimProduct → DimProductSubcategory → DimProductCategory.</li>
+												<li><strong>12 relaciones</strong> de uno a varios, con filtro en una sola dirección (de la dimensión al hecho): 6 hacia FactSales, 4 hacia FactInventory y 2 en la rama de producto.</li>
+											</ul>
+											<p>Las dos tablas de hechos <strong>no se relacionan directamente</strong>: tienen granos distintos y unirlas duplicaría valores. Se comparan a través de las dimensiones comunes, una técnica llamada <em>drill across</em>.</p>
+											<p><strong>Del diseño a la implementación.</strong> Al revisar el modelo en Power BI encontré que no coincidía del todo con el diagrama: faltaban las tablas DimCurrency, DimChannel y DimPromotion, FactInventory no estaba relacionada con DimStore y la relación entre FactInventory y DimDate era bidireccional. Por eso el filtro de tipo de tienda no afectaba al inventario. Cargué las tablas que faltaban, creé las relaciones y dejé todas con filtro en una sola dirección. Ahora el modelo implementado tiene las mismas <strong>12 relaciones</strong> que el diseño, y el segmentador de tipo de tienda filtra tanto las ventas como las existencias.</p>
+											<details>
+												<summary>Ver las medidas DAX de inventario</summary>
+<pre>-- Rotación anual: promedio de la rotación de cada año
+-- (unidades vendidas entre existencias promedio del año)
+Rotación anual =
+AVERAGEX (
+    VALUES ( DimDate[CalendarYear] ),
+    DIVIDE ( [Unidades], [Existencias Promedio] )
+)</pre>
+											</details>
+											<p>La primera versión de la rotación dividía las unidades de los tres años entre el inventario promedio, y daba 63,35: una cifra acumulada que no coincidía con la rotación anual del informe. La medida final calcula la rotación de cada año y luego la promedia, y da <strong>21,2 veces por año</strong>.</p>
+
+											<h3><span class="fase">Fase 5</span>Visualización</h3>
+											<img src="images/caso2-dashboard.png" alt="Dashboard de ventas e inventario de Contoso 2007-2009" />
+											<p class="pie-img">Dashboard de una página con filtros por año, tipo de tienda y categoría.</p>
+											<p>Rediseñé el tablero para que se lea siguiendo un <strong>patrón en Z</strong>: arriba, el título con el hallazgo principal y los filtros; debajo, los indicadores y una frase que resume la historia; en el centro, cómo evolucionaron las ventas, qué categorías las generan y cómo se reparten por tipo de tienda; y al final, el volumen y el inventario. Las dos últimas visualizaciones combinan ventas e inventario a través de las dimensiones compartidas, que es justamente lo que permite el modelo de constelación.</p>
+											<ul>
+												<li><strong>Títulos que dicen la conclusión</strong>, por ejemplo "La tienda en línea gana terreno", en lugar de describir el gráfico.</li>
+												<li><strong>Color con significado constante:</strong> verde para las ventas, dorado para destacar (Cell phones, la tienda en línea y las existencias) y gris para el contexto. Cell phones va en dorado en los dos gráficos de categorías, para seguirla de uno a otro.</li>
+												<li><strong>Apoyos de lectura:</strong> línea de tendencia en las ventas mensuales y líneas de promedio en la dispersión, que dividen las subcategorías en cuadrantes.</li>
+											</ul>
+			<p><strong>Visualización por visualización</strong></p>
+			<div class="visuales">
+				<div class="visual-item">
+					<img src="images/caso2-v1-ventas-mensuales.png" alt="Gráfico de líneas de las ventas mensuales con línea de tendencia" onerror="this.style.display='none'" />
+					<div>
+						<h4><span class="num-v">1</span>Las ventas caen año con año</h4>
+						<dl>
+							<dt>Qué muestra</dt><dd>Las ventas de cada mes entre enero de 2007 y diciembre de 2009, en millones de dólares, con una línea de tendencia punteada.</dd>
+							<dt>Por qué este gráfico</dt><dd>Las líneas son la forma más clara de mostrar cómo cambia un valor en el tiempo. La línea de tendencia ayuda a ver la dirección general por encima de las subidas y bajadas de cada mes.</dd>
+							<dt>Qué encontré</dt><dd>Aunque hay meses altos, la tendencia es descendente: las ventas anuales pasaron de $4 561,9 millones en 2007 a $3 740,5 millones en 2009, una caída de 18,0 %.</dd>
+						</dl>
+					</div>
+				</div>
+				<div class="visual-item">
+					<img src="images/caso2-v2-ventas-categoria.png" alt="Barras horizontales de ventas por categoría" onerror="this.style.display='none'" />
+					<div>
+						<h4><span class="num-v">2</span>Home Appliances y Computers concentran el valor</h4>
+						<dl>
+							<dt>Qué muestra</dt><dd>Las ventas totales de cada categoría de producto en el período, ordenadas de mayor a menor.</dd>
+							<dt>Por qué este gráfico</dt><dd>Las barras horizontales ordenadas facilitan comparar categorías y leer nombres largos. Cell phones va en dorado para seguirla en el gráfico de unidades.</dd>
+							<dt>Qué encontré</dt><dd>Home Appliances (≈ $3,9 mil millones) y Computers (≈ $3,2 mil millones) generan la mayor parte de las ventas. Cell phones queda en quinto lugar en valor.</dd>
+						</dl>
+					</div>
+				</div>
+				<div class="visual-item">
+					<img src="images/caso2-v3-tipo-tienda.png" alt="Barras apiladas al 100 % por tipo de tienda y año" onerror="this.style.display='none'" />
+					<div>
+						<h4><span class="num-v">3</span>La tienda en línea gana terreno</h4>
+						<dl>
+							<dt>Qué muestra</dt><dd>La participación de cada tipo de tienda (Store, Online, Reseller y Catalog) en las ventas de cada año.</dd>
+							<dt>Por qué este gráfico</dt><dd>Las barras al 100 % muestran cómo cambia la composición entre años sin que influya el total. Store y Online, las dos series de la historia, tienen los colores más fuertes.</dd>
+							<dt>Qué encontré</dt><dd>Las tiendas físicas siguen siendo la mayoría, pero bajaron de 61,0 % a 51,6 %, mientras la tienda en línea subió de 17,3 % a 25,4 %.</dd>
+						</dl>
+					</div>
+				</div>
+				<div class="visual-item">
+					<img src="images/caso2-v4-unidades-categoria.png" alt="Barras horizontales de unidades vendidas por categoría" onerror="this.style.display='none'" />
+					<div>
+						<h4><span class="num-v">4</span>Cell phones lidera en unidades, pero no en ventas</h4>
+						<dl>
+							<dt>Qué muestra</dt><dd>Las unidades vendidas de cada categoría en el período, ordenadas de mayor a menor.</dd>
+							<dt>Por qué este gráfico</dt><dd>Usa el mismo formato que el gráfico de ventas por categoría para que la comparación sea directa. Cell phones se mantiene en dorado.</dd>
+							<dt>Qué encontré</dt><dd>Cell phones es la categoría que más unidades vende, pero en ventas es la quinta: vende mucho a precios bajos. Esto ayuda a explicar por qué Contoso vendió más unidades pero facturó menos.</dd>
+						</dl>
+					</div>
+				</div>
+				<div class="visual-item">
+					<img src="images/caso2-v5-inventario.png" alt="Líneas de unidades vendidas y existencias al cierre de cada mes" onerror="this.style.display='none'" />
+					<div>
+						<h4><span class="num-v">5</span>El inventario no acompañó el crecimiento de 2009</h4>
+						<dl>
+							<dt>Qué muestra</dt><dd>Las unidades vendidas de cada mes frente a las existencias al cierre del mes.</dd>
+							<dt>Por qué este gráfico</dt><dd>Es la visualización que más aprovecha el modelo de constelación: combina FactSales y FactInventory a través de las dimensiones compartidas de fecha, producto y tienda.</dd>
+							<dt>Qué encontré</dt><dd>En 2009 las unidades vendidas crecieron mientras las existencias se mantuvieron estables, lo que elevó la rotación del inventario a 21,2 veces por año en promedio.</dd>
+						</dl>
+					</div>
+				</div>
+				<div class="visual-item">
+					<img src="images/caso2-v6-dispersion.png" alt="Dispersión de unidades vendidas contra existencias promedio por subcategoría" onerror="this.style.display='none'" />
+					<div>
+						<h4><span class="num-v">6</span>Cell phones Accessories lidera en ventas y en inventario; Desktops vende mucho con poco stock</h4>
+						<dl>
+							<dt>Qué muestra</dt><dd>Cada punto es una subcategoría: en el eje horizontal sus existencias promedio y en el vertical sus unidades vendidas. Las líneas punteadas marcan los promedios.</dd>
+							<dt>Por qué este gráfico</dt><dd>La dispersión permite relacionar dos medidas a la vez y detectar casos que se salen del patrón. Las líneas de promedio dividen el gráfico en cuadrantes.</dd>
+							<dt>Qué encontré</dt><dd>Cell phones Accessories se separa del resto con el mayor volumen de ventas y de inventario. Desktops vende un volumen alto con poco inventario, lo que sugiere riesgo de quedarse sin existencias.</dd>
+						</dl>
+					</div>
+				</div>
+			</div>
+
+											<div class="tabla-wrap">
+												<table class="datos">
+													<thead><tr><th>Año</th><th>Ventas (USD millones)</th><th>Unidades (millones)</th><th>Precio promedio (USD)</th></tr></thead>
+													<tbody>
+														<tr><td>2007</td><td>4 561,9</td><td>16,98</td><td>268,60</td></tr>
+														<tr><td>2008</td><td>4 111,2</td><td>16,51</td><td>248,99</td></tr>
+														<tr><td>2009</td><td>3 740,5</td><td>19,82</td><td>188,68</td></tr>
+													</tbody>
+												</table>
+											</div>
+											<p><strong>Lo que encontré:</strong></p>
+											<ul>
+												<li><strong>Vendió más, pero facturó menos:</strong> entre 2007 y 2009 las ventas cayeron 18,0 %, las unidades subieron 16,7 % y el precio promedio bajó 29,8 %.</li>
+												<li><strong>Cell phones</strong> es la categoría con más unidades vendidas, pero no con más ventas; <strong>Home Appliances</strong> y <strong>Computers</strong> concentran el valor.</li>
+												<li><strong>La tienda en línea gana terreno:</strong> su participación subió de 17,3 % a 25,4 %, mientras la de las tiendas físicas bajó de 61,0 % a 51,6 %.</li>
+												<li><strong>Inventario:</strong> las existencias se mantuvieron estables mientras las ventas en unidades crecían en 2009. <strong>Cell phones Accessories</strong> tiene el mayor volumen de ventas y el mayor inventario; <strong>Desktops</strong> vende mucho con poco inventario. En promedio, el inventario rotó <strong>21,2 veces por año</strong>.</li>
+											</ul>
+											<p><strong>Recomendaciones:</strong> revisar la política de precios y la mezcla de productos, separando cuánto de la caída del precio se debe a descuentos y cuánto a vender productos más baratos; asignar inventario y logística según el crecimiento de la tienda en línea; y fijar existencias de seguridad para las subcategorías que venden mucho con poco stock.</p>
+
+											<h3><span class="fase">Fase 6</span>Documentación</h3>
+											<details>
+												<summary>Ver las consultas SQL de exploración</summary>
+<pre>-- A1. Llaves foráneas de las tablas de hechos
+SELECT OBJECT_NAME(fk.parent_object_id)     AS TablaHechos,
+       c1.name                              AS ColumnaFK,
+       OBJECT_NAME(fk.referenced_object_id) AS Dimension
+FROM sys.foreign_keys fk
+JOIN sys.foreign_key_columns fkc ON fk.object_id = fkc.constraint_object_id
+JOIN sys.columns c1 ON fkc.parent_object_id = c1.object_id
+                   AND fkc.parent_column_id = c1.column_id
+WHERE OBJECT_NAME(fk.parent_object_id) LIKE 'Fact%'
+ORDER BY 1, 2;
+
+-- A2. Filas, período y fechas distintas
+SELECT 'FactSales' AS Tabla, COUNT(*) AS Filas, MIN(DateKey) AS Desde,
+       MAX(DateKey) AS Hasta, COUNT(DISTINCT DateKey) AS FechasDistintas
+FROM FactSales
+UNION ALL
+SELECT 'FactOnlineSales', COUNT(*), MIN(DateKey), MAX(DateKey), COUNT(DISTINCT DateKey)
+FROM FactOnlineSales
+UNION ALL
+SELECT 'FactInventory', COUNT(*), MIN(DateKey), MAX(DateKey), COUNT(DISTINCT DateKey)
+FROM FactInventory;
+
+-- A3. Moneda en las tres tablas de hechos
+SELECT 'FactSales' AS Tabla, CurrencyKey, COUNT(*) AS Filas
+FROM FactSales GROUP BY CurrencyKey
+UNION ALL
+SELECT 'FactOnlineSales', CurrencyKey, COUNT(*)
+FROM FactOnlineSales GROUP BY CurrencyKey
+UNION ALL
+SELECT 'FactInventory', CurrencyKey, COUNT(*)
+FROM FactInventory GROUP BY CurrencyKey;
+
+SELECT * FROM DimCurrency WHERE CurrencyKey = 1;
+
+-- A4. Tipo de tienda en las ventas en línea
+SELECT s.StoreType, COUNT(*) AS Filas
+FROM FactOnlineSales f JOIN DimStore s ON f.StoreKey = s.StoreKey
+GROUP BY s.StoreType;
+
+-- A5. Tipo de tienda en el inventario
+SELECT s.StoreType, COUNT(*) AS Filas
+FROM FactInventory f JOIN DimStore s ON f.StoreKey = s.StoreKey
+GROUP BY s.StoreType;
+
+-- A6. Ventas por canal frente a FactOnlineSales
+SELECT c.ChannelName, SUM(f.SalesAmount) AS Ventas, SUM(f.SalesQuantity) AS Unidades
+FROM FactSales f JOIN DimChannel c ON f.channelKey = c.ChannelKey
+GROUP BY c.ChannelName
+UNION ALL
+SELECT 'FactOnlineSales (tabla)', SUM(SalesAmount), SUM(SalesQuantity)
+FROM FactOnlineSales;</pre>
+											</details>
+											<p>
+												<a href="files/Caso_2_informe.pdf" target="_blank" class="button">Ver informe (PDF)</a>
+												<!-- Cuando tengas el .pbix del Caso 2 en files/, quita los signos de comentario de la línea siguiente -->
+												<!-- <a href="files/Caso_2.pbix" download class="button alt">Descargar Power BI (.pbix)</a> -->
+											</p>
+											<p>El informe incluye además la investigación teórica sobre los modelos estrella, copo de nieve y constelación, con referencias a Kimball y Ross (2013), Han et al. (2012) y Microsoft (2024).</p>
+
+											<h3>Qué aprendí</h3>
+											<p><span class="completar">[Escríbelo tú: por ejemplo, qué cambió en tu forma de pensar un modelo al trabajar con dos tablas de hechos, o qué te enseñó el error de la relación automática.]</span></p>
+
+											<p><a href="#_" class="button">Cerrar</a></p>
+										</div>
 									</div>
-								</div>
-							</form>
 
-						</div>
-					</section>
+<div id="caso3" class="modal-caso">
+										<div class="ventana">
+											<a href="#_" class="cerrar" title="Cerrar">&times;</a>
 
-			</div>
+											<h2>¿Qué explica la ganancia?</h2>
+											<p>Ventas de SuperStore 2019–2020 · Power Query · DAX · Power BI · Python (pandas, seaborn, scikit-learn, scipy, statsmodels)</p>
 
-		<!-- Footer -->
-			<div id="footer">
+											<h3><span class="fase">Fase 1</span>Problema, contexto y preguntas</h3>
+											<p>SuperStore vende muebles, artículos de oficina y tecnología en Estados Unidos. Sus ventas crecieron en 2020, pero el margen bajó y casi una de cada cinco líneas de venta cerró con pérdida. Quise ir más allá de describir los datos y usar pruebas estadísticas y un modelo de pronóstico para responder tres preguntas:</p>
+											<ul>
+												<li><strong>Pregunta 1:</strong> ¿qué variables se correlacionan con la ganancia?</li>
+												<li><strong>Pregunta 2:</strong> ¿difiere la satisfacción por región o por categoría?</li>
+												<li><strong>Pregunta 3:</strong> ¿cómo se comportan las ventas y qué se espera?</li>
+											</ul>
 
-				<!-- Copyright -->
-					<ul class="copyright">
-						<li>&copy; Untitled. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
+											<h3><span class="fase">Fase 2</span>Obtención de datos</h3>
+											<p>Trabajé con el archivo <strong>Superstore_Dataset.xlsx</strong>, que tiene dos hojas:</p>
+											<div class="tabla-wrap">
+												<table class="datos">
+													<thead><tr><th>Hoja</th><th>Contenido</th></tr></thead>
+													<tbody>
+														<tr><td>Orders</td><td>5 899 líneas de venta, 3 002 pedidos y 773 clientes, del 2 de enero de 2019 al 30 de diciembre de 2020. 19 columnas: pedido, cliente, producto, fechas, envío, segmento, ubicación y las métricas Sales, Quantity y Profit.</td></tr>
+														<tr><td>Returns</td><td>800 filas con los pedidos devueltos, que corresponden a solo 296 pedidos distintos.</td></tr>
+													</tbody>
+												</table>
+											</div>
+											<p>En total, el período suma <strong>$1 342 421 en ventas</strong> y <strong>$175 234 de ganancia</strong>, con un margen de 13,1 %. La ganancia por línea va de una pérdida de $6 600 a una ganancia de $8 400, y 1 097 líneas (18,6 %) cierran con pérdida. Esos valores extremos condicionaron los métodos estadísticos que elegí. El archivo no trae una variable de satisfacción ni una columna de descuento.</p>
 
-			</div>
+											<h3><span class="fase">Fase 3</span>Limpieza y transformación (ETL)</h3>
+											<p>Al revisar la calidad de los datos en Power Query encontré cinco problemas:</p>
+											<div class="tabla-wrap">
+												<table class="datos">
+													<thead><tr><th>Problema</th><th>Qué hice</th></tr></thead>
+													<tbody>
+														<tr><td>Power BI mostraba Table1 y la hoja Orders, que contienen exactamente el mismo rango</td><td>Importé solo Table1 y la renombré Orders, para no duplicar la información</td></tr>
+														<tr><td>Primera columna con un nombre corrupto ("Row ID+O6G3A1:R6")</td><td>La renombré Row ID</td></tr>
+														<tr><td><strong>42 filas con la fecha de envío anterior a la de pedido</strong>, con diferencias de 724 a 728 días negativos: un error en el año de captura</td><td>Sumé dos años a la fecha de envío cuando era menor que la de pedido. Después de corregirlo, todos los envíos quedaron entre 0 y 8 días</td></tr>
+														<tr><td>504 de las 800 filas de Returns estaban duplicadas</td><td>Las eliminé</td></tr>
+														<tr><td>Los pedidos de Returns son de 2015 a 2018, y ninguno coincide con las ventas de 2019 y 2020</td><td>Cargué Returns sin relacionarla y no la usé en el análisis</td></tr>
+													</tbody>
+												</table>
+											</div>
+											<p>Después definí los tipos de dato (fechas, números decimales, enteros y texto) y creé cuatro columnas personalizadas: <strong>Días de envío</strong>, que uso como indicador aproximado de satisfacción; <strong>Precio unitario</strong>; <strong>Margen línea</strong>; y <strong>Pérdida</strong>, que marca las líneas con ganancia negativa.</p>
+											<details>
+												<summary>Ver el código de Power Query (lenguaje M)</summary>
+<pre>// Corrección del año de Ship Date
+= Table.ReplaceValue(#"Tipo cambiado", each [Ship Date],
+    each if [Ship Date] &lt; [Order Date] then Date.AddYears([Ship Date], 2) else [Ship Date],
+    Replacer.ReplaceValue, {"Ship Date"})
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+// Columnas personalizadas
+Días de envío   = Duration.Days([Ship Date] - [Order Date])
+Precio unitario = [Sales] / [Quantity]
+Margen línea    = [Profit] / [Sales]
+Pérdida         = if [Profit] &lt; 0 then "Sí" else "No"</pre>
+											</details>
 
-	</body>
+											<h3><span class="fase">Fase 4</span>Modelado de datos</h3>
+											<p>Armé un <strong>esquema estrella mínimo</strong>: la tabla de hechos Orders y una tabla <strong>Calendario</strong> creada en DAX con los 731 días de 2019 y 2020, marcada como tabla de fechas. Las une una relación de uno a varios, activa y con filtro en una sola dirección, de la fecha del calendario a la fecha de pedido.</p>
+											<ul>
+												<li>Agrupé las medidas en una tabla de medidas aparte y <strong>verifiqué cada una con cálculos en Python</strong> sobre los mismos datos.</li>
+												<li>Calculé el margen como ganancia total entre ventas totales, y no como el promedio de los márgenes por línea, que pondera igual una venta de $1 que una de $10 000.</li>
+												<li>Usé inteligencia de tiempo (<code>SAMEPERIODLASTYEAR</code>) para comparar 2020 con 2019 en los indicadores KPI.</li>
+												<li><strong>Corregí la medida de crecimiento interanual:</strong> la primera versión daba 120 % sin filtro de año, porque comparaba el total de los dos años contra 2019. La versión final toma el último año visible y lo compara con el anterior, y da 20,4 %.</li>
+											</ul>
+											<details>
+												<summary>Ver las medidas DAX</summary>
+<pre>Calendario =
+ADDCOLUMNS(
+  CALENDAR(DATE(2019,1,1), DATE(2020,12,31)),
+  "Año", YEAR([Date]),
+  "Mes Num", MONTH([Date]),
+  "Mes", FORMAT([Date], "mmm"),
+  "Año-Mes", FORMAT([Date], "yyyy-mm"),
+  "Trimestre", "T" &amp; QUARTER([Date])
+)
+Inicio Mes = DATE(Calendario[Año], Calendario[Mes Num], 1)
+
+Ventas = SUM(Orders[Sales])
+Ganancia = SUM(Orders[Profit])
+Margen % = DIVIDE([Ganancia], [Ventas])
+Pedidos = DISTINCTCOUNT(Orders[Order ID])
+Clientes = DISTINCTCOUNT(Orders[Customer ID])
+Ticket promedio = DIVIDE([Ventas], [Pedidos])
+Ventas año anterior = CALCULATE([Ventas], SAMEPERIODLASTYEAR(Calendario[Date]))
+Ganancia año anterior = CALCULATE([Ganancia], SAMEPERIODLASTYEAR(Calendario[Date]))
+Días envío prom = AVERAGE(Orders[Días de envío])
+% Líneas con pérdida = DIVIDE(CALCULATE(COUNTROWS(Orders), Orders[Pérdida] = "Sí"), COUNTROWS(Orders))
+
+Crecimiento YoY % =
+VAR anio = MAX(Calendario[Año])
+VAR actual = CALCULATE([Ventas], Calendario[Año] = anio)
+VAR anterior = CALCULATE([Ventas], Calendario[Año] = anio - 1)
+RETURN DIVIDE(actual - anterior, anterior)
+
+% Clientes recurrentes =
+VAR t = ADDCOLUMNS(VALUES(Orders[Customer ID]), "@ped", CALCULATE(DISTINCTCOUNT(Orders[Order ID])))
+RETURN DIVIDE(COUNTROWS(FILTER(t, [@ped] &gt; 1)), COUNTROWS(t))</pre>
+											</details>
+
+											<h3><span class="fase">Fase 5</span>Visualización y resultados</h3>
+											<p>El dashboard tiene <strong>cinco páginas</strong> que siguen un relato: un resumen que plantea el conflicto ("Las ventas crecieron 20 % en 2020, pero 3 subcategorías pierden dinero"), una página para cada pregunta y una de conclusiones. En cada página, los visuales nativos de Power BI muestran <em>qué</em> pasa y los <strong>visuales de Python</strong> explican <em>por qué</em>. El color tiene el mismo significado en todo el tablero: azul para los datos, rojo para pérdidas y alertas, y gris para lo secundario.</p>
+											<p>Para que Python recibiera cada fila, y no totales, incluí Row ID en todos los visuales y configuré los campos numéricos con "No resumir". Así, los cuatro visuales de Python responden a los filtros del dashboard.</p>
+
+											<p><strong>Pregunta 1: ¿qué variables se correlacionan con la ganancia?</strong></p>
+											<img src="images/caso3-correlacion.png" alt="Mapas de calor de correlación de Pearson y Spearman entre las variables numéricas" />
+											<p class="pie-img">Correlación de Pearson y de Spearman. Spearman es más robusta ante los valores extremos de la ganancia.</p>
+											<img src="images/caso3-importancia.png" alt="Importancia de variables con Random Forest y margen por subcategoría" />
+											<p class="pie-img">Random Forest con importancia por permutación (R² en validación cruzada = 0,50) y margen por subcategoría.</p>
+											<ul>
+												<li>El <strong>monto vendido</strong> y la <strong>subcategoría</strong> son lo que más se asocia con la ganancia. Las ventas tienen una correlación de 0,59 (Pearson) y de 0,51 (Spearman), y al permutarlas el R² del modelo cae 0,96.</li>
+												<li>La región, el segmento y el modo de envío aportan menos de 0,02 cada uno.</li>
+												<li><strong>Tables pierde $11 092</strong>, Supplies $1 654 y Bookcases $371.</li>
+												<li>Las líneas con más ventas tienen menor margen (Spearman de −0,20), lo que probablemente refleja descuentos en los pedidos grandes. Sin una columna de descuento no se puede confirmar.</li>
+												<li>Primero el modelo dio un R² de −0,16 por los valores extremos de la ganancia. Lo corregí con una <em>winsorización</em> (recorte a los percentiles 1 y 99).</li>
+											</ul>
+
+											<p><strong>Pregunta 2: ¿difiere la satisfacción por región o por categoría?</strong></p>
+											<img src="images/caso3-satisfaccion.png" alt="Gráficos de violín de días de envío por región y categoría, y porcentaje de clientes recurrentes por región" />
+											<p class="pie-img">Días de envío y recompra como indicadores aproximados de satisfacción, con pruebas de Kruskal-Wallis y chi-cuadrado.</p>
+											<ul>
+												<li>Como no había una variable de satisfacción, usé dos indicadores aproximados: los <strong>días de envío</strong> y la <strong>recompra</strong>.</li>
+												<li>Elegí <strong>Kruskal-Wallis</strong> en lugar de ANOVA porque los días de envío son discretos y no siguen una distribución normal. Comparé las regiones por pedido y las categorías por línea, para no inflar la muestra.</li>
+												<li><strong>No hay diferencias significativas:</strong> por región p = 0,691, por categoría p = 0,322 y en la recompra por región (chi-cuadrado) p = 0,113. El envío ronda los 4 días en todos los grupos.</li>
+											</ul>
+
+											<p><strong>Pregunta 3: ¿cómo se comportan las ventas y qué se espera?</strong></p>
+											<img src="images/caso3-pronostico.png" alt="Patrón estacional de ventas 2019 contra 2020 y pronóstico a seis meses" />
+											<p class="pie-img">Regresión log-lineal con estacionalidad de Fourier: R² ajustado = 0,56 y MAPE de validación = 20 %.</p>
+											<ul>
+												<li>Las ventas crecieron <strong>20,4 %</strong> entre 2019 ($609 206) y 2020 ($733 215), con temporada alta de septiembre a diciembre y baja en enero y febrero.</li>
+												<li>Descarté la descomposición STL y el modelo de Holt-Winters (MAPE de 58 %). Comparé varias alternativas entrenando con 18 meses y validando con los 6 últimos, y elegí una regresión con dos armónicos: con tres el error bajaba, pero con 8 parámetros para 24 meses el riesgo de sobreajuste no se justificaba.</li>
+												<li>El pronóstico anticipa una caída en enero y febrero de 2021 y una recuperación hacia mayo. Con solo 24 meses de historia, lo defendible es la dirección y el patrón estacional, no las cifras exactas.</li>
+											</ul>
+
+											<p><strong>Recomendaciones:</strong> revisar los precios y descuentos de Tables, Bookcases y Supplies; investigar el bajo margen de la región Central (9,3 % frente a 15,5 % de West); reforzar inventario y personal de septiembre a diciembre; medir la satisfacción directamente con encuestas como NPS o CSAT; y registrar los descuentos por línea.</p>
+
+											<h3><span class="fase">Fase 6</span>Documentación</h3>
+											<p>
+												<a href="files/Caso_3_informe.pdf" target="_blank" class="button">Ver informe (PDF)</a>
+												<!-- Cuando tengas el .pbix del Caso 3 en files/, quita los signos de comentario de la línea siguiente -->
+												<!-- <a href="files/Caso_3.pbix" download class="button alt">Descargar Power BI (.pbix)</a> -->
+											</p>
+											<p>El informe incluye, en sus anexos, el código completo de los cuatro visuales de Python, además de las fórmulas en M y DAX que aparecen arriba.</p>
+			<p><strong>Para abrir el archivo .pbix:</strong> los cuatro visuales de Python se ejecutan en la computadora de quien abre el archivo. Para verlos se necesita tener Python instalado, configurado en Power BI Desktop (<em>Archivo → Opciones y configuración → Opciones → Creación de scripts de Python</em>) y con las librerías pandas, numpy, matplotlib, seaborn, scikit-learn, scipy y statsmodels. Sin esa configuración, los visuales nativos de Power BI se ven con normalidad, pero los de Python aparecen en blanco. Las imágenes de esta página muestran cómo se ven.</p>
+											<p><strong>Limitaciones:</strong> la satisfacción se midió con indicadores aproximados; sin una columna de descuento, su efecto solo se puede inferir; el archivo de devoluciones no cubre el período de ventas; y el Random Forest muestra asociación, no causalidad.</p>
+
+											<h3>Qué aprendí</h3>
+											<p><span class="completar">[Escríbelo tú: por ejemplo, qué te enseñó que el primer modelo diera un R² negativo, o por qué elegiste no usar el modelo con tres armónicos aunque tenía menos error.]</span></p>
+
+											<p><a href="#_" class="button">Cerrar</a></p>
+										</div>
+									</div>
+
+</body>
 </html>

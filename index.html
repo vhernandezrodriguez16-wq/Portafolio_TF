@@ -421,7 +421,7 @@
 													<thead><tr><th>Problema</th><th>Qué hice</th><th>Por qué</th></tr></thead>
 													<tbody>
 														<tr><td>Sales, Quantity y Profit con un tipo de dato inconsistente</td><td>Convertirlas a número; Discount a porcentaje</td><td>Para poder sumarlas y calcular; el descuento es una proporción de 0 a 1</td></tr>
-														<tr><td>Celdas con "-" en vez de un valor</td><td>Eliminar esas filas</td><td>Reemplazarlas por 0 habría simulado ventas sin ganancia que nunca ocurrieron</td></tr>
+														<tr><td>8 filas con "-" en vez de un valor</td><td>Eliminar esas filas</td><td>Reemplazarlas por 0 habría simulado ventas sin ganancia que nunca ocurrieron</td></tr>
 														<tr><td>90 filas completamente duplicadas</td><td>Quitar duplicados</td><td>Habrían inflado las ventas y la ganancia de esos pedidos</td></tr>
 														<tr><td>Country con un único valor (United States)</td><td>Eliminar la columna</td><td>No aporta variabilidad al análisis</td></tr>
 														<tr><td>Row ID, un identificador técnico</td><td>Eliminar la columna</td><td>No tiene significado de negocio</td></tr>
@@ -446,26 +446,27 @@
 													</tbody>
 												</table>
 											</div>
-											<p>El dashboard agrega estas medidas (suma de Sales, Profit y Quantity) y las filtra por Category y Sub-Category. El margen se obtiene como ganancia dividida entre ventas.</p>
+											<p>El dashboard suma Sales y Profit, y calcula una medida de <strong>Margen %</strong> (ganancia dividida entre ventas). Todo se filtra por Category y Sub-Category.</p>
 
 											<h3><span class="fase">Fase 5</span>Visualización</h3>
-											<img src="images/caso1-dashboard.png" alt="Dashboard de Power BI con cuatro cuadrantes" />
-											<p class="pie-img">Dashboard de una página con filtros por categoría y subcategoría.</p>
-											<p>Diseñé el tablero en cuatro cuadros que se leen como una historia. Cada título dice el hallazgo, en lugar de solo describir el gráfico:</p>
-											<ul>
-												<li><strong>"Las tres categorías venden parecido; ganan muy distinto":</strong> columnas de ventas y ganancia por categoría.</li>
-												<li><strong>"Dónde gana realmente la empresa":</strong> KPI, filtros y un resumen de los hallazgos.</li>
-												<li><strong>"Copiers lidera en ganancia; Tables y Bookcases pierden dinero":</strong> las 17 subcategorías ordenadas por ganancia, con color para las pérdidas.</li>
-												<li><strong>"Copiers gana más que Phones vendiendo la mitad":</strong> dispersión de ventas contra ganancia.</li>
-											</ul>
-											<p><strong>Lo que encontré:</strong></p>
-											<ul>
-												<li>Las tres categorías venden parecido, pero <strong>Furniture</strong> tiene un margen de solo 2.5 %, frente a cerca del 17 % de Technology y Office Supplies.</li>
-												<li><strong>Copiers</strong> genera la mayor ganancia ($55,618) y supera a Phones, la subcategoría que más vende, con menos de la mitad de sus ventas.</li>
-												<li><strong>Tables</strong> vende mucho ($206,966) pero pierde dinero (-$17,725). Bookcases y Supplies también tienen pérdidas.</li>
-											</ul>
-											<p><strong>Recomendaciones:</strong> revisar los costos y precios de Tables y del resto de Furniture, usar Copiers como referencia de eficiencia y evaluar el desempeño por ganancia y margen, no solo por volumen.</p>
-
+<img src="images/caso1-dashboard.png" alt="Dashboard de Power BI: Vender más no siempre es ganar más" />
+<p class="pie-img">Dashboard de una página, rediseñado con un patrón de lectura en Z.</p>
+<p>Después de la retroalimentación del curso, rediseñé el tablero para que se lea de lo general a lo particular, empezando arriba a la izquierda. Cada título dice el hallazgo, en lugar de solo describir el gráfico:</p>
+<ul>
+	<li><strong>Encabezado, "Vender más no siempre es ganar más":</strong> resume la conclusión antes de mirar los gráficos. A la derecha están los filtros desplegables de Categoría y Sub-Categoría, que afectan todo el tablero.</li>
+	<li><strong>KPI:</strong> Ganancia (286 mil), Ventas ($2.30 millones) y Margen % (12.5 %). Cambié la tarjeta de cantidad de unidades por la de margen, porque la historia trata de rentabilidad, no de volumen.</li>
+	<li><strong>"Las tres categorías venden parecido; ganan muy distinto":</strong> columnas de ventas y una línea de margen. Las columnas casi tienen la misma altura, pero el margen cae de 17.4 % en Technology a 2.5 % en Furniture.</li>
+	<li><strong>"Copiers lidera en ganancia; Tables y Bookcases pierden dinero":</strong> las 17 subcategorías ordenadas por ganancia, con etiquetas de datos y las pérdidas en rojo.</li>
+	<li><strong>"Copiers gana más que Phones vendiendo la mitad":</strong> dispersión de ventas contra ganancia, con una línea en cero que separa las subcategorías con pérdida. Copiers está resaltado y las pérdidas en rojo, con el mismo criterio de color de las barras.</li>
+</ul>
+<p>Usé una paleta reducida: verde azulado como color principal, un tono rojizo para las pérdidas y el margen, y fondo claro sin bordes entre visuales.</p>
+<p><strong>Lo que encontré:</strong></p>
+<ul>
+	<li>Las tres categorías venden parecido, pero <strong>Furniture</strong> tiene un margen de solo 2.5 %, frente a cerca del 17 % de Technology y Office Supplies. También es la categoría con el descuento promedio más alto (17.4 %), lo que explica una parte de su bajo margen, pero no toda.</li>
+	<li><strong>Copiers</strong> genera la mayor ganancia ($55,618) y supera a Phones, la subcategoría que más vende, con menos de la mitad de sus ventas.</li>
+	<li><strong>Tables</strong> vende mucho ($206,966) pero pierde dinero (-$17,725). Bookcases y Supplies también tienen pérdidas.</li>
+</ul>
+<p><strong>Recomendaciones:</strong> revisar los costos, precios y descuentos de Tables y del resto de Furniture, usar Copiers como referencia de eficiencia y evaluar el desempeño por ganancia y margen, no solo por volumen.</p>
 											<h3><span class="fase">Fase 6</span>Documentación</h3>
 											<details>
 												<summary>Ver el código de Power Query (lenguaje M)</summary>
